@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1090" width="1680" height="1090" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>SmartStock — Arquitetura da Solução</title>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="setaR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+    <style>
+      .t { fill:#0f1b2d; }
+      .tit { font-size:30px; font-weight:700; }
+      .sub { font-size:16px; fill:#5b6678; }
+      .camada { font-size:13px; font-weight:700; letter-spacing:.08em; }
+      .h { font-size:20px; font-weight:700; fill:#0f1b2d; }
+      .p { font-size:14px; fill:#334155; }
+      .ps { font-size:13px; fill:#5b6678; }
+      .chip { font-size:13px; fill:#0f1b2d; }
+      .rot { font-size:13px; fill:#0f1b2d; font-weight:600; }
+      .rotR { font-size:13px; fill:#5b21b6; font-weight:600; }
+      .linha { stroke:#334155; stroke-width:2; fill:none; }
+      .linhaR { stroke:#6d28d9; stroke-width:2; fill:none; stroke-dasharray:7 5; }
+      .num { fill:#6d28d9; }
+      .numt { fill:#fff; font-size:12px; font-weight:700; }
+    </style>
+  </defs>
+
+  <rect width="1680" height="1090" fill="#ffffff"/>
+  <text x="40" y="52" class="t tit">SmartStock — Arquitetura da Solução</text>
+  <text x="40" y="80" class="sub">Arquitetura em 3 camadas (Apresentação → Aplicação → Dados) + ponto de integração futura com N8N e Agente de IA</text>
+
+  <!-- ============ USUÁRIO ============ -->
+  <rect x="40" y="250" width="200" height="200" rx="14" fill="#0f1b2d"/>
+  <circle cx="140" cy="300" r="22" fill="none" stroke="#8fb4ff" stroke-width="3"/>
+  <path d="M104,350 a36,30 0 0 1 72,0" fill="none" stroke="#8fb4ff" stroke-width="3"/>
+  <text x="140" y="390" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Usuário</text>
+  <text x="140" y="414" text-anchor="middle" font-size="13" fill="#b6c2d4">Administrador · Gestor</text>
+  <text x="140" y="432" text-anchor="middle" font-size="13" fill="#b6c2d4">Operador</text>
+
+  <!-- ============ CAMADA 1: APRESENTAÇÃO ============ -->
+  <rect x="300" y="110" width="350" height="490" rx="16" fill="#f5f8ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="324" y="142" class="camada" fill="#2563eb">CAMADA 1 · APRESENTAÇÃO</text>
+  <rect x="324" y="160" width="302" height="420" rx="12" fill="#fff" stroke="#c9d8fb"/>
+  <text x="344" y="194" class="h">Front-end Web</text>
+  <text x="344" y="216" class="ps">HTML · CSS · JavaScript (ou React + Vite)</text>
+  <text x="344" y="248" class="p" font-weight="600">Telas</text>
+  <g class="chip">
+    <rect x="344" y="260" width="128" height="30" rx="15" fill="#eaf1ff"/><text x="408" y="280" text-anchor="middle">Login</text>
+    <rect x="480" y="260" width="128" height="30" rx="15" fill="#eaf1ff"/><text x="544" y="280" text-anchor="middle">Dashboard</text>
+    <rect x="344" y="298" width="128" height="30" rx="15" fill="#eaf1ff"/><text x="408" y="318" text-anchor="middle">Produtos</text>
+    <rect x="480" y="298" width="128" height="30" rx="15" fill="#eaf1ff"/><text x="544" y="318" text-anchor="middle">Movimentações</text>
+    <rect x="344" y="336" width="128" height="30" rx="15" fill="#eaf1ff"/><text x="408" y="356" text-anchor="middle">Relatórios</text>
+    <rect x="480" y="336" width="128" height="30" rx="15" fill="#eaf1ff"/><text x="544" y="356" text-anchor="middle">Configurações</text>
+  </g>
+  <text x="344" y="400" class="p" font-weight="600">Responsabilidades</text>
+  <text x="344" y="424" class="ps">• Exibir dados e formulários</text>
+  <text x="344" y="446" class="ps">• Validar campos antes de enviar</text>
+  <text x="344" y="468" class="ps">• Guardar o token JWT da sessão</text>
+  <text x="344" y="490" class="ps">• Consumir a API via fetch (JSON)</text>
+  <rect x="344" y="510" width="264" height="50" rx="10" fill="#f3efff" stroke="#6d28d9" stroke-dasharray="6 4"/>
+  <text x="476" y="532" text-anchor="middle" font-size="14" font-weight="600" fill="#5b21b6">Chat do Assistente de IA</text>
+  <text x="476" y="550" text-anchor="middle" font-size="12" fill="#5b21b6">componente previsto para o Dia 9</text>
+
+  <!-- ============ CAMADA 2: APLICAÇÃO ============ -->
+  <rect x="720" y="110" width="460" height="490" rx="16" fill="#f3fbf6" stroke="#0f7b3f" stroke-width="2"/>
+  <text x="744" y="142" class="camada" fill="#0f7b3f">CAMADA 2 · APLICAÇÃO (BACK-END)</text>
+  <rect x="744" y="160" width="412" height="420" rx="12" fill="#fff" stroke="#bfe5cd"/>
+  <text x="764" y="194" class="h">API REST</text>
+  <text x="764" y="216" class="ps">Node.js + Express · porta 3000 · prefixo /api</text>
+  <g class="chip">
+    <rect x="764" y="234" width="182" height="30" rx="6" fill="#e6f6ec"/><text x="776" y="254">/auth  (login · JWT)</text>
+    <rect x="954" y="234" width="182" height="30" rx="6" fill="#e6f6ec"/><text x="966" y="254">/produtos  (CRUD)</text>
+    <rect x="764" y="272" width="182" height="30" rx="6" fill="#e6f6ec"/><text x="776" y="292">/movimentacoes</text>
+    <rect x="954" y="272" width="182" height="30" rx="6" fill="#e6f6ec"/><text x="966" y="292">/dashboard</text>
+    <rect x="764" y="310" width="182" height="30" rx="6" fill="#e6f6ec"/><text x="776" y="330">/relatorios</text>
+    <rect x="954" y="310" width="182" height="30" rx="6" fill="#e6f6ec"/><text x="966" y="330">/alertas · /categorias</text>
+    <rect x="764" y="348" width="372" height="30" rx="6" fill="#f3efff" stroke="#6d28d9" stroke-dasharray="6 4"/><text x="950" y="368" text-anchor="middle" fill="#5b21b6">/ia/chat  (Dia 9) — chat com o assistente</text>
+  </g>
+  <text x="764" y="408" class="p" font-weight="600">Middlewares e regras de negócio</text>
+  <text x="764" y="432" class="ps">• Autenticação JWT + controle por perfil (RBAC)</text>
+  <text x="764" y="454" class="ps">• Validação dos dados recebidos</text>
+  <text x="764" y="476" class="ps">• Saída nunca deixa o estoque negativo</text>
+  <text x="764" y="498" class="ps">• Gera/resolve alertas de estoque mínimo</text>
+  <text x="764" y="520" class="ps">• Senhas com hash bcrypt</text>
+  <text x="764" y="542" class="ps">• Respostas em JSON com códigos HTTP</text>
+  <text x="764" y="564" class="ps">   (200, 201, 400, 401, 403, 404, 409, 422)</text>
+
+  <!-- ============ CAMADA 3: DADOS ============ -->
+  <rect x="1250" y="110" width="390" height="490" rx="16" fill="#fffaf0" stroke="#9a5b00" stroke-width="2"/>
+  <text x="1274" y="142" class="camada" fill="#9a5b00">CAMADA 3 · DADOS</text>
+  <!-- cilindro -->
+  <path d="M1300,190 v120 a145,26 0 0 0 290,0 v-120" fill="#fff4dc" stroke="#9a5b00" stroke-width="2"/>
+  <ellipse cx="1445" cy="190" rx="145" ry="26" fill="#ffe9b8" stroke="#9a5b00" stroke-width="2"/>
+  <text x="1445" y="252" text-anchor="middle" class="h">PostgreSQL</text>
+  <text x="1445" y="276" text-anchor="middle" class="ps">banco relacional · smartstock</text>
+  <text x="1274" y="380" class="p" font-weight="600">Tabelas</text>
+  <text x="1274" y="404" class="ps">usuarios · categorias · produtos</text>
+  <text x="1274" y="426" class="ps">movimentacoes · alertas_reposicao</text>
+  <text x="1274" y="462" class="p" font-weight="600">Triggers (integridade)</text>
+  <text x="1274" y="486" class="ps">• atualizam o saldo a cada movimentação</text>
+  <text x="1274" y="508" class="ps">• criam/resolvem alertas de reposição</text>
+  <text x="1274" y="544" class="p" font-weight="600">Views (consultas prontas)</text>
+  <text x="1274" y="568" class="ps">indicadores do dashboard · relatórios</text>
+
+  <!-- ============ FLUXO PRINCIPAL (sólido) ============ -->
+  <!-- Usuário ⇄ Front -->
+  <line x1="240" y1="350" x2="298" y2="350" class="linha" marker-start="url(#seta)" marker-end="url(#seta)"/>
+  <text x="269" y="336" text-anchor="middle" class="rot">HTTPS</text>
+  <!-- Front → API -->
+  <line x1="652" y1="300" x2="718" y2="300" class="linha" marker-end="url(#seta)"/>
+  <text x="685" y="288" text-anchor="middle" class="rot">request</text>
+  <!-- API → Front -->
+  <line x1="718" y1="420" x2="652" y2="420" class="linha" marker-end="url(#seta)"/>
+  <text x="685" y="442" text-anchor="middle" class="rot">response</text>
+  <!-- API → DB -->
+  <line x1="1182" y1="300" x2="1248" y2="300" class="linha" marker-end="url(#seta)"/>
+  <text x="1215" y="288" text-anchor="middle" class="rot">SQL</text>
+  <!-- DB → API -->
+  <line x1="1248" y1="420" x2="1182" y2="420" class="linha" marker-end="url(#seta)"/>
+  <text x="1215" y="442" text-anchor="middle" class="rot">registros</text>
+
+  <!-- ============ INTEGRAÇÕES FUTURAS (Dia 9) ============ -->
+  <rect x="300" y="700" width="1340" height="300" rx="16" fill="#faf8ff" stroke="#6d28d9" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="324" y="986" class="camada" fill="#6d28d9">INTEGRAÇÃO FUTURA · DIA 9 — AUTOMAÇÃO E INTELIGÊNCIA ARTIFICIAL</text>
+
+  <!-- Agente de IA -->
+  <rect x="324" y="790" width="326" height="170" rx="12" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="344" y="824" class="h">Agente de IA</text>
+  <text x="344" y="848" class="ps">LLM (ex.: Claude ou GPT) com "ferramentas"</text>
+  <text x="344" y="870" class="ps">que chamam os endpoints da API:</text>
+  <text x="344" y="896" class="ps">• consultar produtos e saldos</text>
+  <text x="344" y="918" class="ps">• listar produtos para repor</text>
+  <text x="344" y="940" class="ps">• sugerir pedido de compra</text>
+
+  <!-- N8N -->
+  <rect x="744" y="790" width="412" height="170" rx="12" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="764" y="824" class="h">N8N — workflows</text>
+  <text x="764" y="850" class="ps">① Webhook "chat" → nó AI Agent → resposta</text>
+  <text x="764" y="874" class="ps">② Webhook "alerta.criado" → e-mail / WhatsApp</text>
+  <text x="764" y="898" class="ps">③ Agendamento diário (08:00) → GET /relatorios/reposicao</text>
+  <text x="764" y="922" class="ps">      → envia resumo de alertas aos gestores</text>
+  <text x="764" y="946" class="ps">Autenticação na API por chave de API</text>
+
+  <!-- Notificações -->
+  <rect x="1274" y="790" width="342" height="170" rx="12" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="1294" y="824" class="h">Notificações</text>
+  <text x="1294" y="850" class="ps">E-mail (SMTP / Gmail)</text>
+  <text x="1294" y="874" class="ps">WhatsApp (API de mensagens)</text>
+  <text x="1294" y="904" class="ps">Destinatários: gestores e</text>
+  <text x="1294" y="926" class="ps">responsável de compras</text>
+
+  <!-- setas tracejadas -->
+  <!-- API ↓ N8N (pergunta do chat + eventos) -->
+  <line x1="870" y1="600" x2="870" y2="788" class="linhaR" marker-end="url(#setaR)"/>
+  <rect x="778" y="636" width="184" height="42" rx="6" fill="#fff"/>
+  <text x="870" y="654" text-anchor="middle" class="rotR">webhooks: pergunta</text>
+  <text x="870" y="671" text-anchor="middle" class="rotR">do chat · alerta.criado</text>
+  <!-- N8N ↑ API (agendamento) -->
+  <line x1="1060" y1="788" x2="1060" y2="602" class="linhaR" marker-end="url(#setaR)"/>
+  <rect x="962" y="636" width="196" height="42" rx="6" fill="#fff"/>
+  <text x="1060" y="654" text-anchor="middle" class="rotR">relatório diário</text>
+  <text x="1060" y="671" text-anchor="middle" class="rotR">(GET /relatorios/reposicao)</text>
+  <!-- N8N ⇄ Agente -->
+  <line x1="742" y1="860" x2="652" y2="860" class="linhaR" marker-start="url(#setaR)" marker-end="url(#setaR)"/>
+  <rect x="660" y="866" width="76" height="22" fill="#faf8ff"/>
+  <text x="697" y="882" text-anchor="middle" class="rotR">aciona</text>
+  <!-- Agente ↑ API (ferramentas) -->
+  <path d="M600,788 V620 H800 V602" class="linhaR" marker-end="url(#setaR)"/>
+  <rect x="470" y="636" width="122" height="42" rx="6" fill="#fff"/>
+  <text x="531" y="654" text-anchor="middle" class="rotR">consulta a API</text>
+  <text x="531" y="671" text-anchor="middle" class="rotR">(ferramentas)</text>
+  <!-- N8N → Notificações -->
+  <line x1="1158" y1="860" x2="1272" y2="860" class="linhaR" marker-end="url(#setaR)"/>
+  <rect x="1166" y="866" width="96" height="22" fill="#faf8ff"/>
+  <text x="1214" y="882" text-anchor="middle" class="rotR">envia aviso</text>
+
+  <!-- Legenda -->
+  <line x1="40" y1="1040" x2="90" y2="1040" class="linha" marker-end="url(#seta)"/>
+  <text x="100" y="1045" class="p">Fluxo implementado nos Dias 7 (front-end) e 8 (back-end e banco)</text>
+  <line x1="640" y1="1040" x2="690" y2="1040" class="linhaR" marker-end="url(#setaR)"/>
+  <text x="700" y="1045" class="p">Integração futura com N8N e Agente de IA (Dia 9)</text>
+</svg>

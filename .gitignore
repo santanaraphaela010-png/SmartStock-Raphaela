@@ -1,0 +1,16 @@
+# Dependências e builds (Dias 7 a 9)
+node_modules/
+dist/
+build/
+
+# Variáveis sensíveis: NUNCA enviar ao GitHub
+.env
+.env.*
+!.env.example
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

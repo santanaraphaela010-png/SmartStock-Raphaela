@@ -1,0 +1,16 @@
+import{c as h,j as e,I as y,r as m,P as j,a9 as b}from"./index-B0bamKSe.js";/**
+ * @license lucide-react v0.460.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const M=h("Pencil",[["path",{d:"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",key:"1a8usu"}],["path",{d:"m15 5 4 4",key:"1mk7zo"}]]);/**
+ * @license lucide-react v0.460.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const N=h("Plus",[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"M12 5v14",key:"s699le"}]]);/**
+ * @license lucide-react v0.460.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const v=h("Trash2",[["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6",key:"4alrt4"}],["path",{d:"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2",key:"v07s0e"}],["line",{x1:"10",x2:"10",y1:"11",y2:"17",key:"1uufr5"}],["line",{x1:"14",x2:"14",y1:"11",y2:"17",key:"xtxkd"}]]);function g({titulo:c,aoFechar:s,pequeno:f=!1,rodape:l,children:i,rotuloId:d="titulo-modal",papel:k="dialog",focarRodape:p=!1}){const u=m.useRef(null),x=m.useRef(s);return x.current=s,m.useEffect(()=>{var n,o;const t=document.activeElement,a=p?".modal-rodape button":"input:not([disabled]), select, textarea, .modal-rodape button";return(o=(n=u.current)==null?void 0:n.querySelector(a))==null||o.focus(),()=>{var r;return(r=t==null?void 0:t.focus)==null?void 0:r.call(t)}},[p]),m.useEffect(()=>{const t=a=>{if(a.key==="Escape")return x.current();if(a.key!=="Tab"||!u.current)return;const n=[...u.current.querySelectorAll("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]")];if(!n.length)return;const o=n[0],r=n[n.length-1];a.shiftKey&&document.activeElement===o?(a.preventDefault(),r.focus()):!a.shiftKey&&document.activeElement===r&&(a.preventDefault(),o.focus())};return document.addEventListener("keydown",t),()=>document.removeEventListener("keydown",t)},[]),e.jsx("div",{className:"modal-fundo",onMouseDown:t=>t.target===t.currentTarget&&s(),children:e.jsxs("div",{ref:u,className:`modal${f?" pequeno":""}`,role:k,"aria-modal":"true","aria-labelledby":d,children:[c&&e.jsxs("div",{className:"modal-cab",children:[e.jsx("h2",{id:d,children:c}),e.jsx(j,{icone:b,rotulo:"Fechar",onClick:s})]}),e.jsx("div",{className:"modal-corpo",children:i}),l&&e.jsx("div",{className:"modal-rodape",children:l})]})})}function P({titulo:c,children:s,rotuloConfirmar:f="Excluir",aoConfirmar:l,aoFechar:i,carregando:d}){return e.jsxs(g,{pequeno:!0,papel:"alertdialog",rotuloId:"titulo-confirmacao",aoFechar:i,focarRodape:!0,rodape:e.jsxs(e.Fragment,{children:[e.jsx(y,{variante:"secundario",onClick:i,children:"Cancelar"}),e.jsx(y,{variante:"perigo",icone:v,onClick:l,carregando:d,children:f})]}),children:[e.jsx("div",{className:"icone-perigo",children:e.jsx(v,{size:22,"aria-hidden":"true"})}),e.jsx("h2",{id:"titulo-confirmacao",style:{margin:"0 0 8px",fontSize:20},children:c}),s]})}export{P as D,g as M,N as P,v as T,M as a};

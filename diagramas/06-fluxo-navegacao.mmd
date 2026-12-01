@@ -1,0 +1,22 @@
+flowchart LR
+    L["Login"] -->|"credenciais válidas"| D["Dashboard"]
+    D --> P["Gestão de Produtos"]
+    D --> M["Movimentação de Estoque"]
+    D --> R["Relatórios"]
+    D --> C["Configurações"]
+    D -.->|"alerta → botão Repor"| M
+    P -->|"modal"| P1["Novo / Editar produto"]
+    P -->|"modal"| P2["Confirmar exclusão"]
+    R --> R1["Exportar PDF / Excel"]
+    C -->|"somente Admin"| C1["Usuários e perfis"]
+    D -.-> IA["Assistente de IA<br/><small>painel flutuante em todas as telas · Dia 9</small>"]
+    N["ℹ️ O menu lateral leva de qualquer tela a qualquer outra.<br/>'Sair' encerra a sessão e volta ao Login."]
+
+    classDef tela fill:#eaf1ff,stroke:#2563eb,color:#0f1b2d
+    classDef sub fill:#ffffff,stroke:#8792a5,color:#0f1b2d
+    classDef futuro fill:#f3efff,stroke:#6d28d9,color:#0f1b2d,stroke-dasharray: 6 4
+    classDef nota fill:#fff4dc,stroke:#9a5b00,color:#0f1b2d
+    class L,D,P,M,R,C tela
+    class P1,P2,R1,C1 sub
+    class IA futuro
+    class N nota

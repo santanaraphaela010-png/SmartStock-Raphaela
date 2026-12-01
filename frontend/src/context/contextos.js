@@ -1,0 +1,6 @@
+import { createContext } from "react";
+
+export const AuthContext = createContext(null);
+export const EstoqueContext = createContext(null);
+export const ToastContext = createContext(null);
+export const TemaContext = createContext(null);

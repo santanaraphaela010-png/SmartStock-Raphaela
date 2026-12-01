@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartStock API — Documentação Swagger</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css" />
+  <style>
+    body { margin: 0; background: #fafafa; }
+    .aviso { font: 14px/1.5 system-ui, sans-serif; background: #f4eefc; color: #1f1233; padding: 10px 16px; border-bottom: 1px solid #ddd0f0; }
+    
+  .swagger-ui .topbar { background: linear-gradient(90deg, #1f1233, #14532d); padding: 8px 0; }
+  .swagger-ui .info .title { color: #14532d; }
+  .swagger-ui .info .title small.version-stamp { background-color: #6b21a8; }
+  .swagger-ui .info a, .swagger-ui .info code { color: #6b21a8; }
+  .swagger-ui .btn.authorize { color: #166534; border-color: #166534; }
+  .swagger-ui .btn.authorize svg { fill: #166534; }
+  .swagger-ui .btn.execute { background-color: #166534; border-color: #166534; }
+  .swagger-ui .opblock-tag { color: #1f1233; }
+  .swagger-ui .scheme-container { box-shadow: 0 1px 2px rgba(31, 18, 51, 0.12); }
+
+    .aviso code { background: #fff; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="aviso">
+    Documentação estática da <b>SmartStock API</b>. Para usar o botão <i>Try it out</i>, rode a API localmente
+    (<code>cd backend &amp;&amp; npm install &amp;&amp; npm run dev</code>) — as requisições vão para <code>http://localhost:3000</code>.
+  </div>
+  <div id="swagger-ui"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: "openapi.json",
+      dom_id: "#swagger-ui",
+      docExpansion: "list",
+      tagsSorter: "alpha",
+      persistAuthorization: true,
+    });
+  </script>
+</body>
+</html>

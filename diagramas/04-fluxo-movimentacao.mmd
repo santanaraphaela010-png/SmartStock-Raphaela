@@ -1,0 +1,26 @@
+flowchart TD
+    A([Início]) --> B["Usuário abre a tela<br/>Movimentações"]
+    B --> D["Escolhe o tipo (Entrada ou Saída)<br/>e informa produto, quantidade e data"]
+    D --> E{"Dados válidos?<br/><small>produto ativo · qtd inteira maior que 0<br/>data não futura</small>"}
+    E -->|Não| F["Exibe mensagem de erro<br/>no campo"] --> D
+    E -->|Sim| G{"É saída e<br/>quantidade maior que o saldo?"}
+    G -->|Sim| H["Bloqueia o registro:<br/>Estoque insuficiente"] --> D
+    G -->|Não| I["API grava a movimentação<br/>e atualiza o saldo<br/><small>(transação + trigger)</small>"]
+    I --> J{"Novo saldo menor ou igual<br/>ao estoque mínimo?"}
+    J -->|Sim| K["Cria/atualiza alerta de<br/>reposição (ABERTO)"]
+    K --> L["Webhook para o N8N<br/>envia e-mail/WhatsApp<br/><small>(Dia 9)</small>"]
+    J -->|Não| M["Resolve alerta aberto<br/>do produto, se existir"]
+    L --> N["Dashboard e relatórios<br/>atualizados"]
+    M --> N
+    N --> O([Fim])
+
+    classDef ok fill:#e6f6ec,stroke:#0f7b3f,color:#0f1b2d
+    classDef erro fill:#fdecec,stroke:#c0262d,color:#0f1b2d
+    classDef alerta fill:#fff4dc,stroke:#9a5b00,color:#0f1b2d
+    classDef futuro fill:#f3efff,stroke:#6d28d9,color:#0f1b2d,stroke-dasharray: 6 4
+    classDef passo fill:#eaf1ff,stroke:#2563eb,color:#0f1b2d
+    class B,D,I,N passo
+    class F,H erro
+    class K alerta
+    class M ok
+    class L futuro

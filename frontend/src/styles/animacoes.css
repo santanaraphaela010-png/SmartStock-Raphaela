@@ -1,0 +1,266 @@
+/* =============================================================
+   SmartStock — Animações e micro-interações
+   Passar o mouse, clicar, abrir janelas, trocar de tela e gráficos.
+   Tudo é desligado para quem ativou "reduzir movimento" no sistema
+   (regra no final deste arquivo).
+   ============================================================= */
+:root {
+  --suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --rapido: 0.16s;
+  --medio: 0.28s;
+}
+
+/* ---------- Entrada das telas ---------- */
+/* "backwards": depois da animação não sobra transform (não atrapalha modais com position: fixed) */
+.pagina-animada { animation: telaEntrar 0.38s var(--suave) backwards; }
+@keyframes telaEntrar { from { opacity: 0; transform: translateY(10px); } }
+
+/* Cartões e indicadores entram um depois do outro */
+.kpis > *, .grade-2 > *, .abas-relatorio > *, .grade-mov > *, .grade-config > * { animation: subirSuave 0.5s var(--suave) backwards; }
+.kpis > :nth-child(2), .grade-2 > :nth-child(2), .abas-relatorio > :nth-child(2), .grade-mov > :nth-child(2), .grade-config > :nth-child(2) { animation-delay: 0.06s; }
+.kpis > :nth-child(3), .abas-relatorio > :nth-child(3) { animation-delay: 0.12s; }
+.kpis > :nth-child(4), .abas-relatorio > :nth-child(4) { animation-delay: 0.18s; }
+.kpis > :nth-child(5) { animation-delay: 0.24s; }
+.grade-2.inferior > * { animation-delay: 0.2s; }
+.grade-2.inferior > :nth-child(2) { animation-delay: 0.26s; }
+@keyframes subirSuave { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+
+/* Linhas de tabela aparecem em cascata (as 10 primeiras) */
+.tabela tbody tr { animation: linhaEntrar 0.35s var(--suave) backwards; transition: background-color var(--rapido); }
+.tabela tbody tr:nth-child(2) { animation-delay: 0.03s; }
+.tabela tbody tr:nth-child(3) { animation-delay: 0.06s; }
+.tabela tbody tr:nth-child(4) { animation-delay: 0.09s; }
+.tabela tbody tr:nth-child(5) { animation-delay: 0.12s; }
+.tabela tbody tr:nth-child(6) { animation-delay: 0.15s; }
+.tabela tbody tr:nth-child(7) { animation-delay: 0.18s; }
+.tabela tbody tr:nth-child(8) { animation-delay: 0.21s; }
+.tabela tbody tr:nth-child(9) { animation-delay: 0.24s; }
+.tabela tbody tr:nth-child(n + 10) { animation-delay: 0.27s; }
+@keyframes linhaEntrar { from { opacity: 0; transform: translateX(-6px); } }
+.tabela tbody tr:hover { box-shadow: inset 3px 0 0 var(--primaria); }
+
+/* ---------- Botões ---------- */
+/* Elementos que recebem a "onda" do clique precisam recortar o conteúdo.
+   (O sino de alertas e o botão do assistente ficam de fora: têm selo e anel que saem da borda.) */
+.btn, .aba-rel, .subnav button, .menu a, .menu button, .alternador button, .sugestoes button, .legenda-interativa button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fab-ia { isolation: isolate; }
+.btn {
+  transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido), box-shadow var(--medio) var(--suave), transform var(--rapido) var(--suave);
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--sombra); }
+.btn-primario:hover:not(:disabled) { box-shadow: 0 6px 18px color-mix(in srgb, var(--primaria) 38%, transparent); }
+.btn-perigo:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(192, 38, 45, 0.35); }
+.btn-texto:hover:not(:disabled) { box-shadow: none; }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.97); transition-duration: 0.06s; }
+.btn svg { transition: transform var(--medio) var(--suave); }
+.btn:hover:not(:disabled) svg.lucide-arrow-right { transform: translateX(3px); }
+.btn:hover:not(:disabled) svg.lucide-plus { transform: rotate(90deg); }
+.btn:hover:not(:disabled) svg.lucide-download { transform: translateY(2px); }
+
+.btn-acao, .btn-icone { transition: background-color var(--rapido), color var(--rapido), border-color var(--rapido), transform var(--rapido) var(--mola); }
+.btn-acao:hover:not(:disabled), .btn-icone:hover { transform: translateY(-1px); }
+.btn-acao:active:not(:disabled), .btn-icone:active { transform: scale(0.88); }
+.btn-acao.perigo:hover:not(:disabled) svg { animation: balancar 0.4s var(--suave); }
+
+/* Onda ao clicar (criada por src/utils/ondulacao.js) */
+.onda {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scale(0);
+  pointer-events: none;
+  z-index: -1;
+  animation: onda 0.55s ease-out forwards;
+}
+.btn-primario .onda, .btn-perigo .onda, .menu a.active .onda { background: #fff; opacity: 0.3; }
+@keyframes onda { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- Cartões ---------- */
+.cartao { transition: box-shadow var(--medio) var(--suave), transform var(--medio) var(--suave), border-color var(--medio); }
+.kpi:hover, .integracao:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16, 24, 40, 0.1); }
+[data-theme="escuro"] .kpi:hover, [data-theme="escuro"] .integracao:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+.kpi-icone { transition: transform var(--medio) var(--mola); }
+.kpi:hover .kpi-icone { transform: scale(1.12) rotate(-8deg); }
+.kpi.destaque-critico .kpi-icone { animation: pulsoCritico 2.4s ease-in-out 1s 2; }
+@keyframes pulsoCritico { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--critico) 18%, transparent); } }
+.integracao { transition: transform var(--medio) var(--suave), box-shadow var(--medio), border-color var(--medio); }
+.integracao:hover { border-color: var(--destaque); }
+
+.aba-rel { transition: transform var(--medio) var(--suave), box-shadow var(--medio), border-color var(--medio); }
+.aba-rel:hover { transform: translateY(-3px); }
+.aba-rel .kpi-icone { transition: transform var(--medio) var(--mola); }
+.aba-rel:hover .kpi-icone, .aba-rel[aria-selected="true"] .kpi-icone { transform: scale(1.1); }
+
+/* ---------- Menu lateral e submenu ---------- */
+.menu a, .menu button { transition: background-color var(--rapido), color var(--rapido); }
+.menu a svg, .menu button svg { transition: transform var(--medio) var(--mola); }
+.menu a:hover svg, .menu button:hover svg { transform: translateX(3px) scale(1.08); }
+.menu a.active svg { transform: none; }
+.menu .contador { animation: pulsoContador 2s ease-in-out 3; }
+@keyframes pulsoContador { 50% { box-shadow: 0 0 0 5px rgba(192, 38, 45, 0.28); } }
+.subnav button { transition: background-color var(--rapido), color var(--rapido), padding-left var(--medio) var(--suave); }
+.subnav button:hover:not([aria-current="true"]) { padding-left: 16px; }
+
+/* ---------- Barra superior ---------- */
+.sino-alerta { animation: sino 1s var(--suave) 0.8s 2; transform-origin: 50% 2px; }
+.btn-icone:hover .sino-alerta { animation: sino 0.8s var(--suave); }
+@keyframes sino { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+.btn-icone .ponto { animation: aparecer 0.4s var(--mola) 0.3s backwards; }
+.icone-tema { display: inline-grid; animation: girarTema 0.45s var(--mola); }
+@keyframes girarTema { from { transform: rotate(-120deg) scale(0.4); opacity: 0; } }
+.busca-global input { transition: border-color var(--rapido), box-shadow var(--medio), background-color var(--medio); }
+.busca-global input:focus { outline: none; border-color: var(--destaque); background: var(--superficie); box-shadow: 0 0 0 4px var(--primaria-suave); }
+
+/* ---------- Campos ---------- */
+.entrada { transition: border-color var(--rapido), box-shadow var(--medio) var(--suave), background-color var(--medio); }
+.entrada:hover:not(:disabled):not(:focus) { border-color: var(--texto-3); }
+.campo .erro { animation: erroEntrar 0.3s var(--suave); }
+@keyframes erroEntrar { from { opacity: 0; transform: translateY(-4px); } }
+.entrada[aria-invalid="true"] { animation: tremer 0.35s var(--suave); }
+@keyframes tremer { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+/* Controle Entrada/Saída com pílula deslizante */
+.alternador { position: relative; }
+.alternador-pilula {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px - (var(--opcoes) - 1) * 6px) / var(--opcoes));
+  border-radius: 7px;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  transform: translateX(calc(var(--indice) * (100% + 6px)));
+  transition: transform 0.3s var(--suave);
+}
+.alternador button { z-index: 1; background: none !important; box-shadow: none !important; transition: color var(--medio); }
+.alternador button svg { transition: transform var(--medio) var(--mola); }
+.alternador button[aria-checked="true"] svg { transform: scale(1.15); }
+
+/* Interruptor com "mola" */
+.chave span::after { transition: transform 0.3s var(--mola), width 0.2s; }
+.chave input:active + span::after { width: 22px; }
+
+/* ---------- Gráficos ---------- */
+.grafico-animado { animation: aparecerSuave 0.5s var(--suave) 0.15s backwards; }
+.grafico-animado .recharts-bar-rectangle path { transition: fill-opacity var(--rapido); }
+.barra-crescer { transform-origin: left center; animation: crescerX 0.9s var(--suave) var(--atraso, 0ms) backwards; }
+@keyframes crescerX { from { transform: scaleX(0); } }
+.barra-cat { border-radius: 8px; padding: 4px 6px; margin: -4px -6px; transition: background-color var(--rapido); cursor: default; }
+.barra-cat:hover { background: var(--superficie-2); }
+.barra-cat .barra-cat-trilho div { transition: filter var(--rapido), height var(--medio) var(--suave); }
+.barra-cat:hover .barra-cat-trilho div { filter: brightness(1.15) saturate(1.1); }
+.barra-cat:hover .barra-cat-topo b { color: var(--destaque); }
+.barra-cat-topo b { transition: color var(--rapido); }
+.tooltip-grafico { animation: aparecer 0.15s var(--suave); }
+.tooltip-saldo { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; }
+[data-theme="escuro"] .tooltip-saldo { border-top-color: rgba(15, 23, 38, 0.2); }
+
+/* Legenda clicável do gráfico */
+.legenda-interativa { gap: 6px; }
+.legenda-interativa button {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--texto-2);
+  padding: 4px 10px; border-radius: 999px; font-size: var(--t-sm); cursor: pointer;
+  transition: opacity var(--medio), border-color var(--rapido), background-color var(--rapido), transform var(--rapido) var(--mola);
+}
+.legenda-interativa button:hover:not(:disabled) { border-color: var(--borda-forte); transform: translateY(-1px); }
+.legenda-interativa button:active:not(:disabled) { transform: scale(0.95); }
+.legenda-interativa button[aria-pressed="false"] { opacity: 0.5; text-decoration: line-through; }
+.legenda-interativa button:disabled { cursor: not-allowed; }
+.legenda-interativa i { transition: transform var(--medio) var(--mola); }
+.legenda-interativa button[aria-pressed="false"] i { transform: scale(0.5); }
+
+/* ---------- Modais, avisos e mensagens ---------- */
+.modal-fundo { animation: aparecerSuave 0.2s ease-out; backdrop-filter: blur(2px); }
+.modal { animation: modalEntrar 0.3s var(--mola); }
+@keyframes modalEntrar { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+.icone-perigo { animation: aparecer 0.45s var(--mola) 0.1s backwards; }
+.aviso { animation: aparecerSuave 0.3s var(--suave); }
+.toast { position: relative; overflow: hidden; animation: toastEntrar 0.35s var(--mola); }
+.toast::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; opacity: 0.35; transform-origin: left; animation: tempoToast 3s linear forwards; }
+@keyframes toastEntrar { from { opacity: 0; transform: translateY(16px) scale(0.95); } }
+@keyframes tempoToast { to { transform: scaleX(0); } }
+.resumo-saldo b { display: inline-block; transition: color var(--medio); }
+
+/* ---------- Assistente de IA ---------- */
+.fab-ia { transition: transform var(--medio) var(--mola), box-shadow var(--medio); background-size: 160% 160%; animation: gradienteFab 6s ease-in-out infinite; }
+.fab-ia:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 30px rgba(107, 33, 168, 0.4); }
+.fab-ia:active { transform: scale(0.96); }
+.fab-ia svg { transition: transform 0.5s var(--mola); }
+.fab-ia:hover svg { transform: rotate(18deg) scale(1.15); }
+.fab-ia::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -2;
+  box-shadow: 0 0 0 0 rgba(107, 33, 168, 0.45); animation: ondaFab 2.6s ease-out 1.5s 3;
+}
+@keyframes ondaFab { 70%, 100% { box-shadow: 0 0 0 14px rgba(107, 33, 168, 0); } }
+@keyframes gradienteFab { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.painel-ia { transform-origin: bottom right; animation: painelEntrar 0.35s var(--mola); }
+@keyframes painelEntrar { from { opacity: 0; transform: translateY(12px) scale(0.92); } }
+.msg { animation: mensagemEntrar 0.3s var(--suave); }
+.msg.usuario-msg { transform-origin: bottom right; }
+.msg.ia { transform-origin: bottom left; }
+@keyframes mensagemEntrar { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+.sugestoes button { transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido), transform var(--rapido) var(--mola); }
+.sugestoes button:hover { background: var(--primaria-suave); border-color: var(--destaque); color: var(--destaque); transform: translateY(-1px); }
+.digitando { display: inline-flex; gap: 4px; padding: 4px 2px; }
+.digitando i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-3); animation: pontinhos 1s ease-in-out infinite; }
+.digitando i:nth-child(2) { animation-delay: 0.15s; }
+.digitando i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pontinhos { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+/* ---------- Login ---------- */
+.login-marca { background-size: 140% 140%; animation: fundoLogin 14s ease-in-out infinite alternate; }
+@keyframes fundoLogin { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.login-marca h2, .login-marca p, .login-beneficios > div { animation: subirSuave 0.6s var(--suave) backwards; }
+.login-marca p { animation-delay: 0.1s; }
+.login-beneficios > div:nth-child(1) { animation-delay: 0.2s; }
+.login-beneficios > div:nth-child(2) { animation-delay: 0.28s; }
+.login-beneficios > div:nth-child(3) { animation-delay: 0.36s; }
+.login-beneficios svg { transition: transform var(--medio) var(--mola), background-color var(--medio); }
+.login-beneficios > div:hover svg { transform: scale(1.12) rotate(-6deg); background: rgba(255, 255, 255, 0.16); }
+.login-form > * { animation: subirSuave 0.5s var(--suave) backwards; }
+.login-form > :nth-child(2) { animation-delay: 0.05s; }
+.login-form > :nth-child(3) { animation-delay: 0.1s; }
+.login-form > :nth-child(4) { animation-delay: 0.15s; }
+.login-form > :nth-child(5) { animation-delay: 0.2s; }
+.login-form > :nth-child(n + 6) { animation-delay: 0.25s; }
+.logo-marca { transition: transform 0.5s var(--mola); }
+.logo:hover .logo-marca { transform: rotate(-12deg) scale(1.08); }
+
+/* ---------- Carregamento (esqueleto com brilho) ---------- */
+.esqueleto { display: flex; flex-direction: column; gap: var(--e5); }
+.esq-grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--e4); }
+.esq-grade-2 { grid-template-columns: 1.6fr 1fr; }
+.esq { border-radius: var(--raio); background: linear-gradient(90deg, var(--trilho) 25%, var(--superficie-2) 50%, var(--trilho) 75%); background-size: 200% 100%; animation: brilho 1.2s linear infinite; }
+.esq-titulo { height: 56px; width: 320px; max-width: 100%; }
+.esq-cartao { height: 120px; }
+.esq-bloco { height: 300px; }
+@keyframes brilho { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 640px) { .esq-grade, .esq-grade-2 { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Comuns ---------- */
+@keyframes aparecer { from { opacity: 0; transform: scale(0.6); } }
+@keyframes aparecerSuave { from { opacity: 0; } }
+@keyframes balancar { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+
+/* Troca de tema com transição suave (View Transitions API) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+/* ---------- Acessibilidade: "reduzir movimento" desliga tudo ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .onda { display: none; }
+}

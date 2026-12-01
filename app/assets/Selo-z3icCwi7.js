@@ -1,0 +1,1 @@
+import{j as a,d as r,ab as t,T as i,x as n}from"./index-B0bamKSe.js";function c({tom:e="neutro",icone:s,children:o}){return a.jsxs("span",{className:`selo ${e}`,children:[s&&a.jsx(s,{size:14,"aria-hidden":"true"}),o]})}const l={NORMAL:n,BAIXO:i,SEM:t};function x({produto:e}){const s=r(e);return a.jsx(c,{tom:s.tom,icone:l[s.chave],children:s.rotulo})}export{x as S,c as a};

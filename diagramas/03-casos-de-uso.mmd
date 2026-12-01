@@ -1,0 +1,35 @@
+flowchart LR
+    OP["🧑‍🔧 Operador"]
+    GE["🧑‍💼 Gestor de estoque"]
+    AD["🛡️ Administrador"]
+    N8["⚙️ N8N / Agente de IA<br/><small>ator secundário · Dia 9</small>"]
+
+    subgraph SS["Sistema SmartStock"]
+        direction TB
+        UC01(["UC01 · Fazer login"])
+        UC02(["UC02 · Visualizar dashboard"])
+        UC03(["UC03 · Consultar produtos"])
+        UC04(["UC04 · Registrar entrada"])
+        UC05(["UC05 · Registrar saída"])
+        UC06(["UC06 · Cadastrar / editar produto"])
+        UC07(["UC07 · Excluir (inativar) produto"])
+        UC08(["UC08 · Gerar e exportar relatórios"])
+        UC09(["UC09 · Receber alerta de reposição"])
+        UC10(["UC10 · Gerenciar usuários e configurações"])
+        UC11(["UC11 · Consultar estoque via assistente de IA"])
+    end
+
+    OP --- UC01 & UC02 & UC03 & UC04 & UC05 & UC11
+    GE --- UC06 & UC07 & UC08 & UC09
+    AD --- UC10
+    GE -.->|"herda permissões do"| OP
+    AD -.->|"herda permissões do"| GE
+    UC09 --- N8
+    UC11 --- N8
+
+    classDef ator fill:#0f1b2d,stroke:#0f1b2d,color:#fff
+    classDef uc fill:#eaf1ff,stroke:#2563eb,color:#0f1b2d
+    classDef futuro fill:#f3efff,stroke:#6d28d9,color:#0f1b2d,stroke-dasharray: 6 4
+    class OP,GE,AD ator
+    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC10 uc
+    class UC11,N8 futuro

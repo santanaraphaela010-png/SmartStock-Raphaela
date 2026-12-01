@@ -1,0 +1,53 @@
+erDiagram
+    USUARIOS ||--o{ MOVIMENTACOES : "registra"
+    CATEGORIAS ||--o{ PRODUTOS : "classifica"
+    PRODUTOS ||--o{ MOVIMENTACOES : "possui"
+    PRODUTOS ||--o{ ALERTAS_REPOSICAO : "gera"
+
+    USUARIOS {
+        serial id PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        varchar perfil "ADMIN | GESTOR | OPERADOR"
+        boolean ativo
+        timestamp data_cadastro
+    }
+    CATEGORIAS {
+        serial id PK
+        varchar nome UK
+        varchar descricao
+        timestamp data_cadastro
+    }
+    PRODUTOS {
+        serial id PK
+        varchar nome
+        varchar sku UK
+        text descricao
+        int categoria_id FK
+        int quantidade "maior ou igual a 0"
+        int estoque_minimo "maior ou igual a 0"
+        numeric preco "10,2"
+        boolean ativo
+        timestamp data_cadastro
+        timestamp data_atualizacao
+    }
+    MOVIMENTACOES {
+        serial id PK
+        int produto_id FK
+        varchar tipo "ENTRADA | SAIDA"
+        int quantidade "maior que 0"
+        timestamp data_movimentacao
+        int usuario_id FK
+        varchar observacao
+    }
+    ALERTAS_REPOSICAO {
+        serial id PK
+        int produto_id FK
+        int quantidade_atual
+        int estoque_minimo
+        varchar status "ABERTO | RESOLVIDO"
+        boolean notificado
+        timestamp data_criacao
+        timestamp data_resolucao
+    }

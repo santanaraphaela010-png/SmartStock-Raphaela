@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock — Protótipo</title>
+  <meta name="description" content="Protótipo navegável da plataforma SmartStock — Sistema Inteligente de Gestão de Estoque.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Toda a interface é montada por app.js conforme a rota (#login, #dashboard, #produtos,
+       #movimentacoes, #relatorios, #configuracoes). Abra este arquivo direto no navegador. -->
+  <div id="raiz"></div>
+
+  <div class="modal-fundo" id="modal-fundo" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
